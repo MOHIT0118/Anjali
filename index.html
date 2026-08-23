@@ -143,29 +143,63 @@
   .hint-text { margin-top: 50px; font-family: var(--script); font-size: 24px; color: var(--gold); animation: fade-in-out 3s infinite; }
   @keyframes fade-in-out { 0%, 100% { opacity: 0.3; } 50% { opacity: 1; } }
 
-  /* ---------- ASK & BURST ---------- */
+  /* ---------- ASK & CARTOON CAT MAFIA ---------- */
   .btn { font-family: var(--sans); font-weight: 400; letter-spacing: 0.1em; text-transform: uppercase; padding: 16px 36px; border-radius: 4px; border: 1px solid transparent; cursor: pointer; font-size: 13px; transition: all 0.3s ease; }
   .btn-gold { background: var(--gold); color: #000; box-shadow: 0 10px 20px var(--gold-glow); }
   .btn-outline { background: transparent; color: var(--text-main); border-color: rgba(244, 236, 225, 0.2); backdrop-filter: blur(5px); }
   #ask .card { max-width: 600px; text-align: center; }
-  .prompt { font-size: clamp(32px, 6vw, 50px); font-weight: 400; line-height: 1.3; margin-bottom: 50px; }
+  .prompt { font-size: clamp(32px, 6vw, 50px); font-weight: 400; line-height: 1.3; margin-bottom: 50px; transition: color 0.3s; }
   .prompt .highlight { font-style: italic; color: var(--gold); }
   .row { display: flex; gap: 20px; justify-content: center; position: relative; min-height: 60px; width: 100%; max-width: 400px; margin: 0 auto; }
   #noBtn { position: absolute; left: 60%; transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), left 0.2s ease, top 0.2s ease; z-index: 10; }
-  .taunt { position: fixed; font-family: var(--script); color: var(--gold); font-size: 28px; pointer-events: none; opacity: 0; transform: translate(-50%, -50%) scale(0.8); transition: opacity 0.3s ease, transform 0.5s ease; z-index: 11; }
-  .taunt.show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  
+  /* Cat Mascot Box & Animations */
+  .cat-img-mascot {
+    width: 160px; height: 160px; object-fit: contain; margin-bottom: 15px;
+    filter: drop-shadow(0 15px 25px rgba(0,0,0,0.8));
+    transition: transform 0.4s cubic-bezier(0.2, 1.5, 0.3, 1);
+    transform-origin: bottom center;
+  }
+  .recoil-anim { animation: gun-recoil 0.5s cubic-bezier(0.2, 1, 0.3, 1) forwards; }
+  @keyframes gun-recoil {
+    0% { transform: scale(1.2) rotate(0deg) translateX(0); }
+    15% { transform: scale(1.2) rotate(-15deg) translateX(-20px); filter: drop-shadow(15px 15px 25px rgba(0,0,0,0.8)); }
+    100% { transform: scale(1.2) rotate(0deg) translateX(0); }
+  }
+  .happy-bounce { animation: cat-bounce 0.8s cubic-bezier(0.2, 1, 0.3, 1) infinite; }
+  @keyframes cat-bounce {
+    0%, 100% { transform: scale(1.2) translateY(0); }
+    50% { transform: scale(1.25, 1.1) translateY(-15px); }
+  }
+
+  .crack-overlay {
+    position: fixed; inset: 0; pointer-events: none; z-index: 9999;
+    background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M50 50 L0 0 M50 50 L100 0 M50 50 L100 100 M50 50 L0 100 M50 50 L25 0 M50 50 L75 100 M50 50 L0 75 M50 50 L100 25 M30 30 L70 70 M20 80 L80 20 M40 10 L60 90 M10 40 L90 60 M35 50 L50 35 L65 50 L50 65 Z" stroke="rgba(255,255,255,0.7)" stroke-width="0.3" fill="none"/><circle cx="50" cy="50" r="3" fill="rgba(255,255,255,0.5)"/></svg>');
+    background-size: cover; opacity: 0; transition: opacity 0.1s;
+  }
+  .crack-overlay.cracked { opacity: 1; }
+
+  .kiss-mark { position: fixed; font-size: clamp(40px, 8vw, 60px); pointer-events: none; z-index: 9998; animation: kiss-pop 2s ease-out forwards; }
+  @keyframes kiss-pop { 0% { transform: scale(0) rotate(var(--rot)); opacity: 0; } 20% { transform: scale(1.3) rotate(calc(var(--rot) + 10deg)); opacity: 1; } 80% { transform: scale(1) rotate(var(--rot)); opacity: 1; } 100% { transform: scale(1.5) rotate(calc(var(--rot) - 10deg)); opacity: 0; filter: blur(4px); } }
+
+  .shatter-btn { animation: fall-off 1s forwards; pointer-events: none; }
+  @keyframes fall-off { to { transform: translateY(100vh) rotate(45deg); opacity: 0; } }
+
+  /* ---------- BURST ---------- */
   #burst { background: var(--bg); }
   #burst .big { font-style: italic; font-size: clamp(50px, 8vw, 90px); color: var(--gold); transform: scale(0.9); transition: transform 1.2s cubic-bezier(0.2, 1, 0.3, 1); }
   #burst.active .big { transform: scale(1); }
+  .sparks { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: none; }
+  .spark { position: absolute; width: 1px; height: 30px; background: linear-gradient(var(--gold), transparent); transform-origin: center bottom; opacity: 0; }
+  #burst.active .spark { animation: shoot 1.5s ease-out forwards; }
+  @keyframes shoot { 0% { opacity: 0; transform: rotate(var(--r)) translateY(0) scaleY(0.2); } 20% { opacity: 1; } 100% { opacity: 0; transform: rotate(var(--r)) translateY(-60vh) scaleY(1); } }
 
   /* ---------- CONFESSION VIDEO ---------- */
   .content-wrapper { max-width: 700px; margin: 0 auto; width: 100%; padding: 0 20px; overflow-x: hidden; }
   .video-container { width: 100%; max-width: 400px; margin: 0 auto 60px; border-radius: 4px; padding: 8px; background: rgba(255,255,255,0.03); border: 1px solid rgba(212, 175, 55, 0.15); box-shadow: 0 30px 60px rgba(0,0,0,0.6); position: relative; z-index: 10; }
   .video-container video { width: 100%; aspect-ratio: 9/16; object-fit: cover; display: block; border-radius: 2px; background: #000; }
 
-  /* =========================================
-     NEW: PREMIUM SCRAPBOOK NOTES 
-     ========================================= */
+  /* ---------- PREMIUM SCRAPBOOK NOTES ---------- */
   .notes-grid { display: flex; flex-direction: column; width: 100%; margin-bottom: 120px; padding-top: 20px; }
   .note-card {
     background-color: var(--parchment);
@@ -276,7 +310,6 @@
   .photo-modal.show .polaroid-card { transform: translateY(0) scale(1); }
   .polaroid-card.holding { transform: scale(0.95) !important; transition: transform 0.3s ease; }
   
-  /* Dual Image Setup for the crossfade */
   .polaroid-card img { 
     position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 4px; 
     opacity: 0; transition: opacity 1.5s ease, transform 1.5s ease; transform: scale(1.05);
@@ -356,7 +389,7 @@
 <audio id="bgMusic" loop>
   <source src="song.mp3" type="audio/mpeg">
 </audio>
-<audio id="song2">
+<audio id="song2" loop>
   <source src="song2.mp3" type="audio/mpeg">
 </audio>
 <audio id="burnSound">
@@ -375,32 +408,31 @@
 <div class="screen-flash" id="screenFlash"></div>
 <div class="letterbox top" id="letterboxTop"></div>
 <div class="letterbox bottom" id="letterboxBottom"></div>
+<div class="crack-overlay" id="crackOverlay"></div>
 
 <div class="stage">
   <!-- SCREEN 1: COVER -->
   <section class="screen active" id="cover">
     <div class="wrap">
-      
-      <!-- Instant SVG Gold Heart Button -->
       <div class="css-heart-btn" onclick="go('ask')">
         <svg class="heart-svg" viewBox="0 0 32 29.6">
           <path d="M23.6,0c-3.4,0-6.3,2.7-7.6,5.6C14.7,2.7,11.8,0,8.4,0C3.8,0,0,3.8,0,8.4c0,9.4,9.5,11.9,16,21.2c6.1-9.3,16-12.1,16-21.2C32,3.8,28.2,0,23.6,0z"/>
         </svg>
       </div>
-
       <h1 class="title">Nandini<span class="italic">.</span></h1>
       <p class="subtitle">Something I needed to say</p>
       <p class="hint-text">Tap the heart</p>
     </div>
   </section>
 
-  <!-- SCREEN 2: CONFESSION ASK -->
+  <!-- SCREEN 2: ASK (CARTOON IMAGE MAFIA VERSION) -->
   <section class="screen" id="ask">
     <div class="card">
-      <p class="prompt">I know you like me. If not, then press <span class="highlight">'No'</span> and leave.</p>
+      <img src="cat-normal.gif" id="catMascot" class="cat-img-mascot" alt="Cute Cat">
+      <p class="prompt" id="askPrompt">I know you like me. If not, then press <span class="highlight">'No'</span> and leave.</p>
       <div class="row">
         <button class="btn btn-gold" onclick="yesClicked()">Okay fine, I do</button>
-        <button class="btn btn-outline" id="noBtn">No</button>
+        <button class="btn btn-outline" id="noBtn" onclick="shootScreen()">No</button>
       </div>
     </div>
   </section>
@@ -414,50 +446,39 @@
   <!-- SCREEN 4: VIDEO & SCRAPBOOK NOTES -->
   <section class="screen scroll" id="gallery" style="display:none">
     <div class="content-wrapper">
-
-      <!-- Video Player -->
       <div class="video-container">
         <video id="confessionVideo" src="trust-me.mp4" controls playsinline preload="metadata"></video>
       </div>
 
       <!-- Handwritten Scrapbook Notes -->
       <div class="notes-grid" id="notesGrid">
-        
         <div class="note-card">
           I'm not doing this casually. I'm fully invested in you.
           <div class="sticker sticker-star"></div>
         </div>
-        
         <div class="note-card">
           I like you more than any girl I've known, and I genuinely believe nothing between us will ever go to waste.
           <div class="sticker sticker-leaf"></div>
         </div>
-        
         <div class="note-card">
           The only thing I want—whether this becomes a relationship or even just a friendship—is that we are always honest and truthful with each other.
         </div>
-        
         <div class="note-card">
           Nandini, I'm ready to give my all to this. I just want one chance. One genuine chance to show you that I'm serious about you and that my intentions are real.
           <div class="sticker sticker-heart"></div>
         </div>
-        
         <div class="note-card">
           You don't have to be completely sure about me right now. Just give us a chance to know each other, and let things speak for themselves.
         </div>
-        
         <div class="note-card">
           If after that you still feel I'm not the person you want, I will respect your decision. It will hurt, but at least I'll know I gave it everything I had.
         </div>
-        
         <div class="note-card">
           You can leave if you want to, but before you do, just give me one chance.
         </div>
-        
         <div class="note-card signature" style="--rot: 0deg">
           And remember one thing — I love you more than you probably know.
         </div>
-
       </div>
 
       <!-- 3D Realistic Envelope -->
@@ -478,17 +499,13 @@
   </section>
 </div>
 
-<!-- Photo & Lyric Modal (Now with dual images!) -->
+<!-- Photo & Lyric Modal -->
 <div class="photo-modal" id="photoPane">
   <button class="close-btn" onclick="closePhoto()">×</button>
-  
   <div class="polaroid-card" id="secretTrigger">
-    <!-- Your picture starts visible -->
     <img src="my-pic.jpg" id="myPic" alt="Me" class="active">
-    <!-- Her picture waits in the background -->
     <img src="nandini.jpg" id="herPic" alt="You">
   </div>
-  
   <div id="lyrics-container"></div>
   <div class="hold-hint">Press and hold</div>
 </div>
@@ -503,7 +520,10 @@
   /* ---------- CUSTOM LOOP CUTTER ---------- */
   const SONG_END_TIME = 29.5; 
 
-  /* ---------- GENERATE DENSE GOLDEN STARDUST ---------- */
+  /* ---------- INVISIBLE GIF PRELOADER ---------- */
+  const preloadGun = new Image(); preloadGun.src = 'cat-gun.gif';
+  const preloadLove = new Image(); preloadLove.src = 'cat-love.gif';
+
   (function(){
     const layer = document.getElementById('ambient');
     for(let i=0; i<80; i++){
@@ -519,7 +539,6 @@
     }
   })();
 
-  /* ---------- NAVIGATION ---------- */
   const screens = ['cover','ask','burst','gallery'];
   function go(id){
     screens.forEach(s => {
@@ -538,59 +557,72 @@
     window.scrollTo({top:0, behavior:'instant'});
   }
 
-  /* ---------- DODGING 'NO' BUTTON ---------- */
-  const noBtn = document.getElementById('noBtn');
-  const taunts = ["Are you sure?", "Think again.", "Not an option.", "I'm serious.", "Try 'Yes'."];
-  let tauntEl = null;
-
-  function dodge(e){
-    const pad = 30;
-    const w = noBtn.offsetWidth, h = noBtn.offsetHeight;
-    const maxX = window.innerWidth - w - pad*2;
-    const maxY = window.innerHeight - h - pad*2;
-    let x, y, tries = 0;
-    do {
-      x = pad + Math.random() * maxX;
-      y = pad + Math.random() * maxY;
-      tries++;
-    } while(e && Math.hypot(x+w/2 - (e.clientX||0), y+h/2 - (e.clientY||0)) < 150 && tries < 10);
-    noBtn.style.position = 'fixed'; noBtn.style.left = x + 'px'; noBtn.style.top = y + 'px';
-    showTaunt(x + w/2, y - 20);
+  /* ---------- CARTOON IMAGE MAFIA ENGINE ---------- */
+  function shootScreen() {
+    const cat = document.getElementById('catMascot');
+    const noBtn = document.getElementById('noBtn');
+    
+    // Switch to Gun Cat Image instantly
+    cat.src = 'cat-gun.gif';
+    cat.classList.add('recoil-anim');
+    
+    // Comic Timing: Wait 0.4 seconds before firing
+    setTimeout(() => {
+      flashScreen('white-cut', 200);
+      shakeScreen();
+      document.getElementById('crackOverlay').classList.add('cracked');
+      
+      // Mafia Red Text Change & Button Break
+      document.getElementById('askPrompt').innerHTML = "<span class='highlight' style='color: #ff2200; font-family: var(--sans); text-transform: uppercase; letter-spacing: 2px;'>Wrong answer.</span>";
+      noBtn.classList.add('shatter-btn');
+    }, 400);
   }
 
-  function showTaunt(x, y){
-    if(!tauntEl){ tauntEl = document.createElement('div'); tauntEl.className = 'taunt'; document.body.appendChild(tauntEl); }
-    tauntEl.textContent = taunts[Math.floor(Math.random() * taunts.length)];
-    tauntEl.style.left = Math.max(80, Math.min(window.innerWidth-80, x)) + 'px';
-    tauntEl.style.top = Math.max(40, y) + 'px';
-    tauntEl.classList.add('show');
-    clearTimeout(tauntEl._t);
-    tauntEl._t = setTimeout(() => tauntEl.classList.remove('show'), 1000);
+  function spawnKiss() {
+    const kiss = document.createElement('div');
+    kiss.className = 'kiss-mark';
+    kiss.innerText = '💋';
+    kiss.style.left = Math.random() * 90 + 'vw';
+    kiss.style.top = Math.random() * 90 + 'vh';
+    
+    const rot = Math.random() * 60 - 30;
+    kiss.style.setProperty('--rot', rot + 'deg');
+    
+    document.body.appendChild(kiss);
+    setTimeout(() => kiss.remove(), 2000);
   }
 
-  noBtn.addEventListener('mouseenter', dodge);
-  noBtn.addEventListener('touchstart', (e) => { e.preventDefault(); dodge(e.touches[0]); }, {passive:false});
-  noBtn.addEventListener('click', (e) => { e.preventDefault(); dodge(e); });
+  function yesClicked() {
+    // Switch to Love Cat Image & Bounce
+    const cat = document.getElementById('catMascot');
+    cat.src = 'cat-love.gif';
+    cat.classList.add('happy-bounce');
+    
+    // Delay Kisses slightly to match the happy jump
+    setTimeout(() => {
+      let kissInterval = setInterval(spawnKiss, 80);
+      setTimeout(() => clearInterval(kissInterval), 2500);
+    }, 200);
 
-  /* ---------- YES CLICKED & MUSIC ---------- */
+    setTimeout(() => {
+      if(bgMusic) {
+        bgMusic.volume = 0;
+        bgMusic.play().catch(e => console.log("Audio blocked:", e));
+        let vol = 0;
+        const fade = setInterval(() => {
+          if(vol < 0.7) { vol += 0.05; bgMusic.volume = vol; }
+          else clearInterval(fade);
+        }, 100);
+      }
+      go('burst');
+      setTimeout(() => { go('gallery'); }, 3000);
+    }, 3500);
+  }
+
   const bgMusic = document.getElementById('bgMusic');
   const song2 = document.getElementById('song2');
   const burnSound = document.getElementById('burnSound');
   const video = document.getElementById('confessionVideo');
-
-  function yesClicked(){
-    if(bgMusic) {
-      bgMusic.volume = 0;
-      bgMusic.play().catch(e => console.log("Audio blocked:", e));
-      let vol = 0;
-      const fade = setInterval(() => {
-        if(vol < 0.7) { vol += 0.05; bgMusic.volume = vol; }
-        else clearInterval(fade);
-      }, 100);
-    }
-    go('burst');
-    setTimeout(() => { go('gallery'); }, 3000);
-  }
 
   if(video && bgMusic) {
     video.addEventListener('play', () => { bgMusic.pause(); });
@@ -610,7 +642,6 @@
     }
   }
 
-  /* ---------- REVEAL HANDWRITTEN NOTES ---------- */
   let notesRevealed = false;
   function revealNotes(){
     if(notesRevealed) return;
@@ -621,7 +652,6 @@
     });
   }
 
-  /* ---------- CINEMATIC HELPERS ---------- */
   function flashScreen(type, duration){
     const flash = document.getElementById('screenFlash');
     flash.classList.remove('flare', 'white-cut');
@@ -677,7 +707,6 @@
     }
   }
 
-  /* ---------- BURNING ENVELOPE, PHOTO, AND TIMED LYRICS ---------- */
   let currentLyricIndex = 0;
   let imageSwapped = false;
   let heartFlowInterval = null;
@@ -766,7 +795,6 @@
     document.getElementById('lyrics-container').innerHTML = '';
     currentLyricIndex = 0;
 
-    // Reset Image Swap completely
     document.getElementById('myPic').classList.add('active');
     document.getElementById('herPic').classList.remove('active');
     imageSwapped = false;
@@ -799,26 +827,22 @@
     }, 1000);
   }
 
-  /* SEAMLESS LOOP, IMAGE SWAP & LYRIC ENGINE */
   if (song2) {
     song2.addEventListener('timeupdate', () => {
       
-      // Image swap and premium hearts logic (Triggers at exactly 14.8s before "naam looo")
       if (song2.currentTime >= 14.8 && !imageSwapped) {
         imageSwapped = true;
         document.getElementById('myPic').classList.remove('active');
         document.getElementById('herPic').classList.add('active');
-        heartFlowInterval = setInterval(spawnPremiumHeart, 400); // Start heart flow
+        heartFlowInterval = setInterval(spawnPremiumHeart, 400); 
       }
 
-      // Forces the song to loop immediately before it hits dead silence
       if (song2.currentTime >= SONG_END_TIME || (song2.duration && (song2.duration - song2.currentTime < 0.2))) {
         song2.currentTime = 0;
         song2.play();
         currentLyricIndex = 0; 
         document.getElementById('lyrics-container').innerHTML = ''; 
         
-        // Reset images & stop hearts on loop restart
         document.getElementById('myPic').classList.add('active');
         document.getElementById('herPic').classList.remove('active');
         imageSwapped = false;
@@ -862,7 +886,6 @@
     }, 3500);
   }
 
-  /* PREMIUM HEART SPAWNER */
   function spawnPremiumHeart() {
     const container = document.getElementById('lyrics-container');
     const heart = document.createElement('div');
@@ -878,7 +901,6 @@
     heart.style.top = yPos + 'vh';
     heart.style.setProperty('--rot', (Math.random() * 60 - 30) + 'deg');
 
-    // Random aesthetic colors
     const fills = ['#d4af37', '#ffb6c1', '#7a1523', '#fdfaf6'];
     const fill = fills[Math.floor(Math.random() * fills.length)];
     
