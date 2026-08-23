@@ -48,61 +48,22 @@
 
   /* ---------- STARDUST, VIGNETTE, & GRAIN ---------- */
   .ambient { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 1; }
-  .star {
-    position: absolute; border-radius: 50%;
-    background: var(--gold); box-shadow: 0 0 8px var(--gold);
-    opacity: 0; animation: float-up linear infinite;
-  }
-  @keyframes float-up {
-    0% { transform: translateY(110vh) translateX(0px); opacity: 0; }
-    20% { opacity: 0.8; }
-    80% { opacity: 0.8; }
-    100% { transform: translateY(-10vh) translateX(30px); opacity: 0; }
-  }
+  .star { position: absolute; border-radius: 50%; background: var(--gold); box-shadow: 0 0 8px var(--gold); opacity: 0; animation: float-up linear infinite; }
+  @keyframes float-up { 0% { transform: translateY(110vh) translateX(0px); opacity: 0; } 20% { opacity: 0.8; } 80% { opacity: 0.8; } 100% { transform: translateY(-10vh) translateX(30px); opacity: 0; } }
   .glow-orb { position: absolute; border-radius: 50%; filter: blur(70px); opacity: 0.2; animation: breathe 12s ease-in-out infinite alternate; }
   .glow-orb.top { width: 500px; height: 500px; background: var(--gold); top: -200px; left: -100px; }
   .glow-orb.bottom { width: 600px; height: 600px; background: var(--crimson); bottom: -300px; right: -150px; animation-duration: 18s; }
   @keyframes breathe { to { transform: scale(1.1) translate(40px, 30px); opacity: 0.3; } }
 
-  .vignette {
-    position: fixed; inset: 0; pointer-events: none; z-index: 44;
-    box-shadow: inset 0 0 120px rgba(0, 0, 0, 0.8);
-    transition: box-shadow 0.6s ease;
-  }
+  .vignette { position: fixed; inset: 0; pointer-events: none; z-index: 44; box-shadow: inset 0 0 120px rgba(0, 0, 0, 0.8); transition: box-shadow 0.6s ease; }
   .vignette.intensify { animation: vignette-pulse 3.5s ease-in-out; }
-  @keyframes vignette-pulse {
-    0%   { box-shadow: inset 0 0 120px rgba(0,0,0,0.8); }
-    12%  { box-shadow: inset 0 0 180px rgba(0,0,0,0.9), inset 0 0 120px rgba(255,90,0,0.25); }
-    50%  { box-shadow: inset 0 0 240px rgba(0,0,0,0.95), inset 0 0 160px rgba(255,50,0,0.35); }
-    85%  { box-shadow: inset 0 0 200px rgba(0,0,0,0.95), inset 0 0 100px rgba(255,60,0,0.15); }
-    100% { box-shadow: inset 0 0 120px rgba(0,0,0,0.8); }
-  }
+  @keyframes vignette-pulse { 0% { box-shadow: inset 0 0 120px rgba(0,0,0,0.8); } 12% { box-shadow: inset 0 0 180px rgba(0,0,0,0.9), inset 0 0 120px rgba(255,90,0,0.25); } 50% { box-shadow: inset 0 0 240px rgba(0,0,0,0.95), inset 0 0 160px rgba(255,50,0,0.35); } 85% { box-shadow: inset 0 0 200px rgba(0,0,0,0.95), inset 0 0 100px rgba(255,60,0,0.15); } 100% { box-shadow: inset 0 0 120px rgba(0,0,0,0.8); } }
 
-  .grain-overlay {
-    position: fixed; inset: -50px; z-index: 45; pointer-events: none;
-    opacity: 0.06; mix-blend-mode: overlay;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-    background-size: 140px 140px;
-    animation: grain-shift 1.1s steps(6) infinite;
-  }
-  @keyframes grain-shift {
-    0%   { transform: translate(0,0); }
-    16%  { transform: translate(-3%,-4%); }
-    33%  { transform: translate(-5%,3%); }
-    50%  { transform: translate(3%,-5%); }
-    66%  { transform: translate(-3%,6%); }
-    83%  { transform: translate(4%,2%); }
-    100% { transform: translate(0,0); }
-  }
+  .grain-overlay { position: fixed; inset: -50px; z-index: 45; pointer-events: none; opacity: 0.06; mix-blend-mode: overlay; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); background-size: 140px 140px; animation: grain-shift 1.1s steps(6) infinite; }
+  @keyframes grain-shift { 0% { transform: translate(0,0); } 16% { transform: translate(-3%,-4%); } 33% { transform: translate(-5%,3%); } 50% { transform: translate(3%,-5%); } 66% { transform: translate(-3%,6%); } 83% { transform: translate(4%,2%); } 100% { transform: translate(0,0); } }
 
-  .letterbox {
-    position: fixed; left: 0; right: 0; background: #000;
-    z-index: 66; height: 0; pointer-events: none;
-    transition: height 1s cubic-bezier(0.4,0,0.2,1);
-  }
-  .letterbox.top { top: 0; }
-  .letterbox.bottom { bottom: 0; }
-  .letterbox.show { height: 9vh; }
+  .letterbox { position: fixed; left: 0; right: 0; background: #000; z-index: 66; height: 0; pointer-events: none; transition: height 1s cubic-bezier(0.4,0,0.2,1); }
+  .letterbox.top { top: 0; } .letterbox.bottom { bottom: 0; } .letterbox.show { height: 9vh; }
 
   .screen-flash { position: fixed; inset: 0; z-index: 62; pointer-events: none; opacity: 0; }
   .screen-flash.flare { background: radial-gradient(circle at 50% 58%, rgba(255,130,30,0.6), rgba(255,60,0,0.18) 42%, transparent 72%); animation: flare-pulse 0.55s ease-out; }
@@ -118,22 +79,9 @@
 
   /* ---------- INSTANT SVG GOLD HEART BUTTON ---------- */
   #cover .wrap { text-align: center; }
-  .css-heart-btn {
-    width: 140px; height: 140px; margin: 0 auto 35px; border-radius: 50%;
-    overflow: hidden; cursor: pointer; position: relative;
-    display: flex; align-items: center; justify-content: center;
-    border: 2px solid rgba(212, 175, 55, 0.4); 
-    box-shadow: 0 0 40px rgba(212, 175, 55, 0.3), inset 0 0 30px rgba(0,0,0,0.9);
-    background: radial-gradient(circle at 50% 30%, #1c1810, #0a0b10 70%);
-    animation: gentle-float 4s ease-in-out infinite alternate; 
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-  }
+  .css-heart-btn { width: 140px; height: 140px; margin: 0 auto 35px; border-radius: 50%; overflow: hidden; cursor: pointer; position: relative; display: flex; align-items: center; justify-content: center; border: 2px solid rgba(212, 175, 55, 0.4); box-shadow: 0 0 40px rgba(212, 175, 55, 0.3), inset 0 0 30px rgba(0,0,0,0.9); background: radial-gradient(circle at 50% 30%, #1c1810, #0a0b10 70%); animation: gentle-float 4s ease-in-out infinite alternate; transition: transform 0.3s ease, box-shadow 0.3s ease; }
   .css-heart-btn:active { transform: scale(0.92); box-shadow: 0 0 20px rgba(212, 175, 55, 0.5), inset 0 0 40px rgba(0,0,0,0.9); }
-  .heart-svg {
-    width: 65px; height: 65px; fill: url(#gold-gradient);
-    filter: drop-shadow(0 4px 15px rgba(212, 175, 55, 0.6));
-    animation: heartbeat 2.4s infinite cubic-bezier(0.2, 0.8, 0.2, 1);
-  }
+  .heart-svg { width: 65px; height: 65px; fill: url(#gold-gradient); filter: drop-shadow(0 4px 15px rgba(212, 175, 55, 0.6)); animation: heartbeat 2.4s infinite cubic-bezier(0.2, 0.8, 0.2, 1); }
   @keyframes heartbeat { 0%, 100% { transform: scale(1); } 15% { transform: scale(1.15); } 30% { transform: scale(1); } 45% { transform: scale(1.15); } }
   @keyframes gentle-float { 0% { transform: translateY(0px); } 100% { transform: translateY(-10px); } }
 
@@ -153,31 +101,36 @@
   .row { display: flex; gap: 20px; justify-content: center; position: relative; min-height: 60px; width: 100%; max-width: 400px; margin: 0 auto; }
   #noBtn { position: absolute; left: 60%; transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), left 0.2s ease, top 0.2s ease; z-index: 10; }
   
-  /* Cat Mascot Box & Animations */
+  /* Perfectly Proportioned Cat Box */
   .cat-img-mascot {
     width: 160px; height: 160px; object-fit: contain; margin-bottom: 15px;
     filter: drop-shadow(0 15px 25px rgba(0,0,0,0.8));
     transition: transform 0.4s cubic-bezier(0.2, 1.5, 0.3, 1);
     transform-origin: bottom center;
   }
+
+  /* Cat Animations */
   .recoil-anim { animation: gun-recoil 0.5s cubic-bezier(0.2, 1, 0.3, 1) forwards; }
   @keyframes gun-recoil {
     0% { transform: scale(1.2) rotate(0deg) translateX(0); }
     15% { transform: scale(1.2) rotate(-15deg) translateX(-20px); filter: drop-shadow(15px 15px 25px rgba(0,0,0,0.8)); }
     100% { transform: scale(1.2) rotate(0deg) translateX(0); }
   }
+
   .happy-bounce { animation: cat-bounce 0.8s cubic-bezier(0.2, 1, 0.3, 1) infinite; }
   @keyframes cat-bounce {
     0%, 100% { transform: scale(1.2) translateY(0); }
     50% { transform: scale(1.25, 1.1) translateY(-15px); }
   }
 
+  /* Crack Overlay with smooth fade out */
   .crack-overlay {
     position: fixed; inset: 0; pointer-events: none; z-index: 9999;
     background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M50 50 L0 0 M50 50 L100 0 M50 50 L100 100 M50 50 L0 100 M50 50 L25 0 M50 50 L75 100 M50 50 L0 75 M50 50 L100 25 M30 30 L70 70 M20 80 L80 20 M40 10 L60 90 M10 40 L90 60 M35 50 L50 35 L65 50 L50 65 Z" stroke="rgba(255,255,255,0.7)" stroke-width="0.3" fill="none"/><circle cx="50" cy="50" r="3" fill="rgba(255,255,255,0.5)"/></svg>');
-    background-size: cover; opacity: 0; transition: opacity 0.1s;
+    background-size: cover; 
+    opacity: 0; transition: opacity 1.2s ease; /* Long fade out */
   }
-  .crack-overlay.cracked { opacity: 1; }
+  .crack-overlay.cracked { opacity: 1; transition: opacity 0.05s; /* Instant crack */ }
 
   .kiss-mark { position: fixed; font-size: clamp(40px, 8vw, 60px); pointer-events: none; z-index: 9998; animation: kiss-pop 2s ease-out forwards; }
   @keyframes kiss-pop { 0% { transform: scale(0) rotate(var(--rot)); opacity: 0; } 20% { transform: scale(1.3) rotate(calc(var(--rot) + 10deg)); opacity: 1; } 80% { transform: scale(1) rotate(var(--rot)); opacity: 1; } 100% { transform: scale(1.5) rotate(calc(var(--rot) - 10deg)); opacity: 0; filter: blur(4px); } }
@@ -194,12 +147,11 @@
   #burst.active .spark { animation: shoot 1.5s ease-out forwards; }
   @keyframes shoot { 0% { opacity: 0; transform: rotate(var(--r)) translateY(0) scaleY(0.2); } 20% { opacity: 1; } 100% { opacity: 0; transform: rotate(var(--r)) translateY(-60vh) scaleY(1); } }
 
-  /* ---------- CONFESSION VIDEO ---------- */
+  /* ---------- CONFESSION VIDEO & SCRAPBOOK NOTES ---------- */
   .content-wrapper { max-width: 700px; margin: 0 auto; width: 100%; padding: 0 20px; overflow-x: hidden; }
   .video-container { width: 100%; max-width: 400px; margin: 0 auto 60px; border-radius: 4px; padding: 8px; background: rgba(255,255,255,0.03); border: 1px solid rgba(212, 175, 55, 0.15); box-shadow: 0 30px 60px rgba(0,0,0,0.6); position: relative; z-index: 10; }
   .video-container video { width: 100%; aspect-ratio: 9/16; object-fit: cover; display: block; border-radius: 2px; background: #000; }
 
-  /* ---------- PREMIUM SCRAPBOOK NOTES ---------- */
   .notes-grid { display: flex; flex-direction: column; width: 100%; margin-bottom: 120px; padding-top: 20px; }
   .note-card {
     background-color: var(--parchment);
@@ -216,36 +168,19 @@
   .note-card:nth-child(5) { margin-top: -20px; --rot: -4deg; }
   .note-card.show { opacity: 1; transform: translateY(0) rotate(var(--rot)) scale(1); }
 
-  .note-card::before {
-    content: ''; position: absolute; top: -14px; left: 50%; transform: translateX(-50%) rotate(-4deg);
-    width: 80px; height: 28px; box-shadow: 0 2px 4px rgba(0,0,0,0.15); backdrop-filter: blur(2px); border-radius: 2px;
-  }
+  .note-card::before { content: ''; position: absolute; top: -14px; left: 50%; transform: translateX(-50%) rotate(-4deg); width: 80px; height: 28px; box-shadow: 0 2px 4px rgba(0,0,0,0.15); backdrop-filter: blur(2px); border-radius: 2px; }
   .note-card:nth-child(odd)::before { background: rgba(255, 182, 193, 0.65); transform: translateX(-50%) rotate(3deg); } 
   .note-card:nth-child(even)::before { background: rgba(175, 212, 208, 0.65); transform: translateX(-50%) rotate(-5deg); } 
   .note-card:nth-child(3)::before { background: rgba(212, 175, 55, 0.55); } 
 
   .sticker { position: absolute; background-size: contain; background-repeat: no-repeat; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.3)); z-index: 5; pointer-events: none; }
-  .sticker-star {
-    width: 45px; height: 45px; bottom: -15px; right: -10px; transform: rotate(15deg);
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23d4af37'%3E%3Cpath d='M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z'/%3E%3C/svg%3E");
-  }
-  .sticker-heart {
-    width: 35px; height: 35px; top: 15px; right: 15px; transform: rotate(-10deg);
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%237a1523'%3E%3Cpath d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z'/%3E%3C/svg%3E");
-  }
-  .sticker-leaf {
-    width: 50px; height: 50px; bottom: 10px; left: -20px; transform: rotate(-45deg); opacity: 0.8;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%238b8c91'%3E%3Cpath d='M17 8C8 10 5.9 16.17 3.82 21.34l1.89.66l.95-2.3c3.84-2.72 8.84-3.69 13.01-6.15C21.72 12.35 22 9.87 22 7c0-2.82-1.74-5-4.5-5C13.84 2 10 5 10 9c0 3.53 1.94 5 4.5 5c1.9 0 3.32-1.12 3.8-2.67C17.65 10.15 17.5 9.07 17 8z'/%3E%3C/svg%3E");
-  }
-  .note-card.signature {
-    background: transparent; color: var(--gold); border: none; align-self: center;
-    box-shadow: none; font-size: clamp(34px, 7vw, 42px); text-align: center; margin-top: 40px; margin-left: 0; margin-right: 0;
-  }
+  .sticker-star { width: 45px; height: 45px; bottom: -15px; right: -10px; transform: rotate(15deg); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23d4af37'%3E%3Cpath d='M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z'/%3E%3C/svg%3E"); }
+  .sticker-heart { width: 35px; height: 35px; top: 15px; right: 15px; transform: rotate(-10deg); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%237a1523'%3E%3Cpath d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z'/%3E%3C/svg%3E"); }
+  .sticker-leaf { width: 50px; height: 50px; bottom: 10px; left: -20px; transform: rotate(-45deg); opacity: 0.8; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%238b8c91'%3E%3Cpath d='M17 8C8 10 5.9 16.17 3.82 21.34l1.89.66l.95-2.3c3.84-2.72 8.84-3.69 13.01-6.15C21.72 12.35 22 9.87 22 7c0-2.82-1.74-5-4.5-5C13.84 2 10 5 10 9c0 3.53 1.94 5 4.5 5c1.9 0 3.32-1.12 3.8-2.67C17.65 10.15 17.5 9.07 17 8z'/%3E%3C/svg%3E"); }
+  .note-card.signature { background: transparent; color: var(--gold); border: none; align-self: center; box-shadow: none; font-size: clamp(34px, 7vw, 42px); text-align: center; margin-top: 40px; margin-left: 0; margin-right: 0; }
   .note-card.signature::before { display: none; }
 
-  /* =========================================
-     REALISTIC 3D ENVELOPE & BURN
-     ========================================= */
+  /* ---------- REALISTIC 3D ENVELOPE & BURN ---------- */
   .envelope-section { text-align: center; margin-bottom: 100px; perspective: 1200px; position: relative; z-index: 10; }
   .env-hint { font-family: var(--script); font-size: 28px; color: var(--text-muted); margin-bottom: 40px; }
   
@@ -286,7 +221,6 @@
     75%  { transform: rotateX(60deg) rotateY(20deg) scale(0.6); filter: brightness(0.1) contrast(4); box-shadow: 0 0 20px #550000; opacity: 0.8; }
     100% { transform: rotateX(80deg) rotateY(-30deg) scale(0.3); filter: brightness(0); box-shadow: none; opacity: 0; }
   }
-
   @keyframes sweep-fire { 0% { transform: scale(0.1); opacity: 0; } 20% { transform: scale(0.5); opacity: 0.8; } 50% { transform: scale(1.2); opacity: 1; } 100% { transform: scale(2); opacity: 0; } }
   @keyframes melt-seal { 0% { transform: translate(-50%, -50%) scale(1); opacity: 1; } 100% { transform: translate(-50%, -30%) scale(1.2, 0.5); opacity: 0; filter: brightness(0); } }
 
@@ -295,7 +229,7 @@
   .smoke { position: fixed; border-radius: 50%; pointer-events: none; z-index: 39; background: radial-gradient(circle, rgba(100,100,105,0.6), rgba(50,50,55,0.2) 60%, transparent 80%); filter: blur(8px); animation: smoke-rise ease-out forwards; }
   @keyframes smoke-rise { 0% { transform: translate(0,0) scale(0.5); opacity: 0.8; } 100% { transform: translate(var(--sx), var(--sy)) scale(3); opacity: 0; } }
 
-  /* ---------- MODAL & DUAL IMAGE SWAP ---------- */
+  /* ---------- PHOTO & LYRIC MODAL ---------- */
   .photo-modal {
     position: fixed; inset: 0; background: rgba(10, 11, 16, 0.98); backdrop-filter: blur(15px);
     display: flex; align-items: center; justify-content: center; flex-direction: column; padding: 20px; z-index: 50; opacity: 0; pointer-events: none; transition: opacity 0.8s ease; overflow: hidden;
@@ -316,20 +250,15 @@
   }
   .polaroid-card img.active { opacity: 0.85; transform: scale(1); z-index: 2; }
 
-  .hold-hint {
-    position: absolute; bottom: 40px; font-family: var(--sans); color: rgba(255,255,255,0.6);
-    font-size: 14px; letter-spacing: 2px; text-transform: uppercase; pointer-events: none; opacity: 0; z-index: 51;
-  }
+  .hold-hint { position: absolute; bottom: 40px; font-family: var(--sans); color: rgba(255,255,255,0.6); font-size: 14px; letter-spacing: 2px; text-transform: uppercase; pointer-events: none; opacity: 0; z-index: 51; }
   .photo-modal.show .hold-hint { animation: fade-hint 4s ease forwards 1.5s; }
   @keyframes fade-hint { 0% { opacity: 0; } 20% { opacity: 1; } 80% { opacity: 1; } 100% { opacity: 0; } }
 
-  /* ---------- ENHANCED FLOATING LYRICS ---------- */
   #lyrics-container { position: absolute; inset: 0; pointer-events: none; z-index: 20; }
   .edit-lyric { 
     position: absolute; white-space: nowrap; text-align: center; 
     text-shadow: 0 5px 15px rgba(0,0,0,0.95), 0 0 30px currentColor; 
-    font-weight: 600; opacity: 0; 
-    transform-origin: center;
+    font-weight: 600; opacity: 0; transform-origin: center;
     animation: pop-lyric 3.5s cubic-bezier(0.2, 1, 0.4, 1) forwards; 
   }
   @keyframes pop-lyric {
@@ -340,15 +269,11 @@
     100% { transform: translate(-50%, -50px) scale(0.9) rotate(var(--rot)); opacity: 0; filter: blur(5px); }
   }
 
-  /* ---------- PREMIUM HEARTS FLOW ---------- */
   .premium-heart {
     position: absolute; pointer-events: none; z-index: 15;
     opacity: 0; animation: float-heart 4s ease-in forwards;
   }
-  .premium-heart svg { 
-    width: 100%; height: 100%; 
-    filter: drop-shadow(0 4px 10px rgba(0,0,0,0.5)); 
-  }
+  .premium-heart svg { width: 100%; height: 100%; filter: drop-shadow(0 4px 10px rgba(0,0,0,0.5)); }
   @keyframes float-heart {
     0% { transform: translateY(20px) scale(0.5) rotate(var(--rot)); opacity: 0; }
     20% { opacity: 0.7; }
@@ -374,7 +299,6 @@
 </head>
 <body>
 
-<!-- Setup the glowing gold gradient for the SVG elements -->
 <svg width="0" height="0">
   <defs>
     <linearGradient id="gold-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -385,24 +309,18 @@
   </defs>
 </svg>
 
-<!-- Audio Players -->
-<audio id="bgMusic" loop>
-  <source src="song.mp3" type="audio/mpeg">
-</audio>
-<audio id="song2" loop>
-  <source src="song2.mp3" type="audio/mpeg">
-</audio>
-<audio id="burnSound">
-  <source src="burn.mp3" type="audio/mpeg">
-</audio>
+<!-- NEW AUDIO TAGS ADDED HERE -->
+<audio id="bgMusic" loop><source src="song.mp3" type="audio/mpeg"></audio>
+<audio id="song2" loop><source src="song2.mp3" type="audio/mpeg"></audio>
+<audio id="burnSound"><source src="burn.mp3" type="audio/mpeg"></audio>
+<audio id="crackSound"><source src="crack.mp3" type="audio/mpeg"></audio>
+<audio id="cuteSound"><source src="cute.mp3" type="audio/mpeg"></audio>
 
-<!-- Background Ambient Elements -->
 <div class="ambient" id="ambient">
   <div class="glow-orb top"></div>
   <div class="glow-orb bottom"></div>
 </div>
 
-<!-- Cinematic Overlays -->
 <div class="grain-overlay"></div>
 <div class="vignette" id="vignette"></div>
 <div class="screen-flash" id="screenFlash"></div>
@@ -450,7 +368,6 @@
         <video id="confessionVideo" src="trust-me.mp4" controls playsinline preload="metadata"></video>
       </div>
 
-      <!-- Handwritten Scrapbook Notes -->
       <div class="notes-grid" id="notesGrid">
         <div class="note-card">
           I'm not doing this casually. I'm fully invested in you.
@@ -481,7 +398,6 @@
         </div>
       </div>
 
-      <!-- 3D Realistic Envelope -->
       <div class="envelope-section">
         <p class="env-hint">One last thing...</p>
         <div class="envelope" id="env" onclick="openEnvelope()">
@@ -517,7 +433,6 @@
 </div>
 
 <script>
-  /* ---------- CUSTOM LOOP CUTTER ---------- */
   const SONG_END_TIME = 29.5; 
 
   /* ---------- INVISIBLE GIF PRELOADER ---------- */
@@ -557,10 +472,11 @@
     window.scrollTo({top:0, behavior:'instant'});
   }
 
-  /* ---------- CARTOON IMAGE MAFIA ENGINE ---------- */
+  /* ---------- NEW: CARTOON IMAGE MAFIA ENGINE WITH SOUNDS & FADEOUT ---------- */
   function shootScreen() {
     const cat = document.getElementById('catMascot');
     const noBtn = document.getElementById('noBtn');
+    const crackAudio = document.getElementById('crackSound');
     
     // Switch to Gun Cat Image instantly
     cat.src = 'cat-gun.gif';
@@ -568,6 +484,12 @@
     
     // Comic Timing: Wait 0.4 seconds before firing
     setTimeout(() => {
+      // Play cracking sound
+      if(crackAudio) {
+        crackAudio.currentTime = 0;
+        crackAudio.play().catch(e => console.log(e));
+      }
+
       flashScreen('white-cut', 200);
       shakeScreen();
       document.getElementById('crackOverlay').classList.add('cracked');
@@ -575,6 +497,14 @@
       // Mafia Red Text Change & Button Break
       document.getElementById('askPrompt').innerHTML = "<span class='highlight' style='color: #ff2200; font-family: var(--sans); text-transform: uppercase; letter-spacing: 2px;'>Wrong answer.</span>";
       noBtn.classList.add('shatter-btn');
+
+      // NEW: Fade out the crack and reset the cat so she can clearly click "Okay fine, I do"
+      setTimeout(() => {
+        document.getElementById('crackOverlay').classList.remove('cracked');
+        cat.src = 'cat-normal.gif';
+        cat.classList.remove('recoil-anim');
+      }, 2000);
+
     }, 400);
   }
 
@@ -593,6 +523,16 @@
   }
 
   function yesClicked() {
+    const cuteAudio = document.getElementById('cuteSound');
+    const crackAudio = document.getElementById('crackSound');
+
+    // Stop crack sound if it's still playing, and play the cute sound
+    if(crackAudio) crackAudio.pause();
+    if(cuteAudio) {
+      cuteAudio.currentTime = 0;
+      cuteAudio.play().catch(e => console.log(e));
+    }
+
     // Switch to Love Cat Image & Bounce
     const cat = document.getElementById('catMascot');
     cat.src = 'cat-love.gif';
@@ -618,6 +558,39 @@
       setTimeout(() => { go('gallery'); }, 3000);
     }, 3500);
   }
+
+  /* ---------- DODGING 'NO' BUTTON ---------- */
+  const noBtn = document.getElementById('noBtn');
+  let tauntEl = null;
+  const taunts = ["Are you sure?", "Think again.", "Not an option.", "I'm serious.", "Try 'Yes'."];
+
+  function dodge(e){
+    const pad = 30;
+    const w = noBtn.offsetWidth, h = noBtn.offsetHeight;
+    const maxX = window.innerWidth - w - pad*2;
+    const maxY = window.innerHeight - h - pad*2;
+    let x, y, tries = 0;
+    do {
+      x = pad + Math.random() * maxX;
+      y = pad + Math.random() * maxY;
+      tries++;
+    } while(e && Math.hypot(x+w/2 - (e.clientX||0), y+h/2 - (e.clientY||0)) < 150 && tries < 10);
+    noBtn.style.position = 'fixed'; noBtn.style.left = x + 'px'; noBtn.style.top = y + 'px';
+    showTaunt(x + w/2, y - 20);
+  }
+
+  function showTaunt(x, y){
+    if(!tauntEl){ tauntEl = document.createElement('div'); tauntEl.className = 'taunt'; document.body.appendChild(tauntEl); }
+    tauntEl.textContent = taunts[Math.floor(Math.random() * taunts.length)];
+    tauntEl.style.left = Math.max(80, Math.min(window.innerWidth-80, x)) + 'px';
+    tauntEl.style.top = Math.max(40, y) + 'px';
+    tauntEl.classList.add('show');
+    clearTimeout(tauntEl._t);
+    tauntEl._t = setTimeout(() => tauntEl.classList.remove('show'), 1000);
+  }
+
+  noBtn.addEventListener('mouseenter', dodge);
+  noBtn.addEventListener('touchstart', (e) => { e.preventDefault(); dodge(e.touches[0]); }, {passive:false});
 
   const bgMusic = document.getElementById('bgMusic');
   const song2 = document.getElementById('song2');
@@ -910,7 +883,7 @@
     setTimeout(() => heart.remove(), 4000);
   }
 
-  /* ---------- HOLD-TO-REVEAL SECRET (ON PHOTO) ---------- */
+  /* ---------- HOLD-TO-REVEAL SECRET ---------- */
   (function(){
     const trigger = document.getElementById('secretTrigger');
     const overlay = document.getElementById('secretOverlay');
