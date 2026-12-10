@@ -99,7 +99,6 @@
   .prompt { font-size: clamp(32px, 6vw, 50px); font-weight: 400; line-height: 1.3; margin-bottom: 50px; transition: color 0.3s; }
   .prompt .highlight { font-style: italic; color: var(--gold); }
   .row { display: flex; gap: 20px; justify-content: center; position: relative; min-height: 60px; width: 100%; max-width: 400px; margin: 0 auto; }
-  /* No more absolute positioning on the button so it sits still! */
   #noBtn { transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1); z-index: 10; }
   
   /* Perfectly Proportioned Cat Box */
@@ -307,7 +306,6 @@
   </defs>
 </svg>
 
-<!-- NEW AUDIO TAGS ADDED HERE -->
 <audio id="bgMusic" loop><source src="song.mp3" type="audio/mpeg"></audio>
 <audio id="song2" loop><source src="song2.mp3" type="audio/mpeg"></audio>
 <audio id="burnSound"><source src="burn.mp3" type="audio/mpeg"></audio>
@@ -418,7 +416,7 @@
   <button class="close-btn" onclick="closePhoto()">×</button>
   <div class="polaroid-card" id="secretTrigger">
     <img src="my-pic.jpg" id="myPic" alt="Me" class="active">
-    <img src="anjali.jpg" id="herPic" alt="You">
+    <img src="pic.jpg" id="herPic" alt="You">
   </div>
   <div id="lyrics-container"></div>
   <div class="hold-hint">Press and hold</div>
@@ -470,19 +468,16 @@
     window.scrollTo({top:0, behavior:'instant'});
   }
 
-  /* ---------- NEW: CARTOON IMAGE MAFIA ENGINE WITH SOUNDS & FADEOUT ---------- */
+  /* ---------- CARTOON IMAGE MAFIA ENGINE WITH SOUNDS & FADEOUT ---------- */
   function shootScreen() {
     const cat = document.getElementById('catMascot');
     const noBtn = document.getElementById('noBtn');
     const crackAudio = document.getElementById('crackSound');
     
-    // Switch to Gun Cat Image instantly
     cat.src = 'cat-gun.gif';
     cat.classList.add('recoil-anim');
     
-    // Comic Timing: Wait 0.4 seconds before firing
     setTimeout(() => {
-      // Play cracking sound
       if(crackAudio) {
         crackAudio.currentTime = 0;
         crackAudio.play().catch(e => console.log(e));
@@ -492,11 +487,9 @@
       shakeScreen();
       document.getElementById('crackOverlay').classList.add('cracked');
       
-      // Mafia Red Text Change & Button Break
       document.getElementById('askPrompt').innerHTML = "<span class='highlight' style='color: #ff2200; font-family: var(--sans); text-transform: uppercase; letter-spacing: 2px;'>Wrong answer.</span>";
       noBtn.classList.add('shatter-btn');
 
-      // NEW: Fade out the crack and reset the cat so she can clearly click "Okay fine, I do"
       setTimeout(() => {
         document.getElementById('crackOverlay').classList.remove('cracked');
         cat.src = 'cat-normal.gif';
@@ -524,19 +517,16 @@
     const cuteAudio = document.getElementById('cuteSound');
     const crackAudio = document.getElementById('crackSound');
 
-    // Stop crack sound if it's still playing, and play the cute sound
     if(crackAudio) crackAudio.pause();
     if(cuteAudio) {
       cuteAudio.currentTime = 0;
       cuteAudio.play().catch(e => console.log(e));
     }
 
-    // Switch to Love Cat Image & Bounce
     const cat = document.getElementById('catMascot');
     cat.src = 'cat-love.gif';
     cat.classList.add('happy-bounce');
     
-    // Delay Kisses slightly to match the happy jump
     setTimeout(() => {
       let kissInterval = setInterval(spawnKiss, 80);
       setTimeout(() => clearInterval(kissInterval), 2500);
